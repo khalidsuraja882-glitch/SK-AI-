@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080510">
+<title>SK AI</title>
+
+<style>
+:root {
+  --bg:#080510;
+  --card:#100b1b;
+  --text:#ffffff;
+  --muted:#aaa0bd;
+  --purple:#822cff;
+  --pink:#ed25d4;
+  --border:rgba(190,120,255,.22);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+body.light{
+  --bg:#f5f0fc;
+  --card:#ffffff;
+  --text:#171020;
+  --muted:#746a80;
+  --border:#ddd0ed;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* BACKGROUND */
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+  radial-gradient(ellipse at 50% 0%,#5100a944,transparent 45%),
+  radial-gradient(ellipse at 0% 100%,#d000a522,transparent 35%),
+  radial-gradient(ellipse at 100% 100%,#2400a933,transparent 35%);
+}
+
+/* LOGO */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo-icon{
+  width:55px;
+  height:55px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  font-size:35px;
+  font-weight:bold;
+  color:#fff;
+  background:linear-gradient(135deg,#1824ff,#a000ff,#ec20c9);
+  box-shadow:0 0 22px #9a20ff77;
+}
+.logo-name{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo-name span{color:#dc35ed}
+
+/* WELCOME */
+#welcome{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  text-align:center;
+}
+.welcome-content{width:100%;max-width:520px}
+.big-logo{
+  width:150px;
+  height:150px;
+  margin:0 auto 25px;
+  font-size:100px;
+  border-radius:35px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#151cff,#8d00ff,#ec20c9);
+  box-shadow:0 0 55px #a000ff77;
+}
+.welcome-content h1{
+  font-size:44px;
+  margin:10px 0;
+  letter-spacing:2px;
+}
+.welcome-content h1 span{color:#ec35e4}
+.welcome-content h2{font-size:30px;margin:20px 0}
+.welcome-content p{
+  font-size:19px;
+  color:var(--muted);
+}
+.primary-btn{
+  width:100%;
+  padding:20px;
+  border:1px solid #df65ff;
+  border-radius:18px;
+  color:white;
+  font-size:22px;
+  font-weight:bold;
+  background:linear-gradient(100deg,#6500ed,#c600bd);
+  box-shadow:0 0 25px #bd00ff44;
+  margin-top:25px;
+}
+.secondary-btn{
+  width:100%;
+  padding:18px;
+  margin-top:18px;
+  border:1px solid #a44cba;
+  border-radius:18px;
+  color:white;
+  background:transparent;
+  font-size:21px;
+}
+.footer{
+  margin-top:100px;
+  color:var(--muted);
+}
+
+/* LOGIN */
+#loginPage{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+.login-box{
+  width:100%;
+  max-width:420px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:25px;
+}
+.login-box h2{text-align:center}
+.field{
+  width:100%;
+  padding:16px;
+  margin:10px 0;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+}
+.back-btn{
+  background:none;
+  color:var(--muted);
+  border:none;
+  font-size:16px;
+}
+
+/* MAIN APP */
+#app{min-height:100vh}
+header{
+  height:80px;
+  padding:10px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-actions{display:flex;gap:15px}
+.icon-btn{
+  background:transparent;
+  border:0;
+  color:var(--text);
+  font-size:28px;
+  padding:5px;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:25px 18px;
+}
+
+/* CHAT */
+#chatPage{
+  height:calc(100vh - 80px);
+  display:flex;
+  flex-direction:column;
+  max-width:900px;
+  margin:auto;
+}
+.chat-welcome{
+  text-align:center;
+  padding:65px 20px 25px;
+}
+.chat-welcome h1{font-size:32px}
+.chat-welcome p{color:var(--muted)}
+.suggestions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:25px;
+}
+.suggestion{
+  border:1px solid var(--border);
+  border-radius:25px;
+  background:var(--card);
+  color:var(--text);
+  padding:12px 16px;
+}
+.messages{
+  flex:1;
+  overflow-y:auto;
+  padding:15px;
+}
+.message{
+  max-width:85%;
+  padding:15px;
+  margin:15px 0;
+  border-radius:16px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.user-message{
+  margin-left:auto;
+  background:linear-gradient(120deg,#5c13bd,#a018a9);
+  color:white;
+}
+.ai-message{
+  margin-right:auto;
+  background:var(--card);
+  border:1px solid var(--border);
+}
+.message small{
+  display:block;
+  color:#c5a7e9;
+  margin-bottom:6px;
+}
+.composer{
+  padding:12px 15px 20px;
+  border-top:1px solid var(--border);
+  background:var(--bg);
+}
+.composer-inner{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px;
+  border:1px solid #a54bc2;
+  border-radius:25px;
+  background:var(--card);
+}
+.composer textarea{
+  flex:1;
+  resize:none;
+  height:35px;
+  max-height:120px;
+  border:0;
+  outline:0;
+  color:var(--text);
+  background:transparent;
+  padding:8px;
+}
+.send-btn{
+  width:48px;
+  height:48px;
+  border:0;
+  border-radius:50%;
+  color:white;
+  font-size:23px;
+  background:linear-gradient(135deg,#6826ff,#e327ce);
+}
+.composer-note{
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+/* SETTINGS */
+.page-title{
+  font-size:36px;
+  margin:15px 0;
+}
+.subtitle{color:var(--muted);font-size:17px}
+.settings-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:15px;
+  margin-top:25px;
+}
+.account{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:10px;
+  border-bottom:1px solid var(--border);
+}
+.avatar{
+  width:80px;
+  height:80px;
+  display:grid;
+  place-items:center;
+  border-radius:20px;
+  font-size:35px;
+  background:linear-gradient(135deg,#6325d8,#d123c8);
+}
+.account-info{flex:1}
+.account-info strong{font-size:21px}
+.account-info p{color:var(--muted);margin:8px 0}
+.edit-btn{
+  padding:12px 20px;
+  background:transparent;
+  border:1px solid #ba62cf;
+  border-radius:12px;
+  color:var(--text);
+}
+.setting-row{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:18px 10px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+}
+.setting-row:last-child{border:0}
+.setting-icon{
+  width:55px;
+  height:55px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:26px;
+  background:linear-gradient(135deg,#6826c7,#c51eaa);
+  color:white;
+}
+.setting-info{flex:1}
+.setting-info strong{font-size:20px;font-weight:500}
+.setting-info p{margin:6px 0 0;color:var(--muted)}
+.arrow{font-size:27px;color:var(--muted)}
+.toggle{
+  width:55px;
+  height:30px;
+  border-radius:30px;
+  background:#555;
+  position:relative;
+}
+.toggle:after{
+  content:"";
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  position:absolute;
+  left:4px;
+  top:3px;
+  background:white;
+  transition:.2s;
+}
+.toggle.active{background:#a52bdb}
+.toggle.active:after{left:28px}
+.danger{color:#ff8cae}
+
+/* OTHER PAGES */
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  margin-top:20px;
+}
+.panel label{display:block;margin:15px 0 5px}
+.panel input,.panel select{
+  width:100%;
+  padding:15px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  border-radius:12px;
+}
+.history-item{
+  padding:16px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+}
+.history-item:hover{background:#7b2cc522}
+.menu{
+  position:fixed;
+  right:15px;
+  top:75px;
+  z-index:30;
+  width:210px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:8px;
+  box-shadow:0 10px 30px #0008;
+}
+.menu button{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:15px;
+  background:none;
+  color:var(--text);
+  border:0;
+  border-radius:8px;
+}
+.menu button:hover{background:#8c29cc33}
+.toast{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#7622bd;
+  color:white;
+  padding:14px 20px;
+  border-radius:12px;
+  z-index:100;
+}
+@media(max-width:500px){
+  .welcome-content h1{font-size:35px}
+  .chat-welcome{padding-top:35px}
+  .chat-welcome h1{font-size:27px}
+  .page-title{font-size:31px}
+  header{padding:10px 12px}
+  .logo-name{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section id="welcome">
+<div class="welcome-content">
+  <div class="big-logo">N</div>
+  <h1>SK <span>AI</span></h1>
+  <h2>Welcome to<br>SK AI</h2>
+  <p>Your Smart AI Assistant</p>
+
+  <button class="primary-btn" onclick="showLogin(true)">
+    Get Started →
+  </button>
+  <button class="secondary-btn" onclick="showLogin(false)">
+    Login
+  </button>
+
+  <div class="footer">
+    Chat &nbsp; • &nbsp; Learn &nbsp; • &nbsp; Create
+    &nbsp; • &nbsp; Automate
+  </div>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section id="loginPage" class="hidden">
+<div class="login-box">
+  <button class="back-btn" onclick="goWelcome()">← Back</button>
+  <div class="big-logo" style="width:90px;height:90px;font-size:60px">
+    N
+  </div>
+  <h2 id="loginTitle">Create Account</h2>
+
+  <input id="accountName" class="field" placeholder="Your Name">
+  <input id="accountEmail" class="field" type="email" placeholder="Email Address">
+  <input id="accountPassword" class="field" type="password" placeholder="Password">
+
+  <button class="primary-btn" onclick="loginUser()">Continue →</button>
+  <p style="text-align:center;color:var(--muted)">
+    Demo account storage on this device.
+  </p>
+</div>
+</section>
+
+<!-- APP -->
+<section id="app" class="hidden">
+<header>
+  <div class="logo">
+    <div class="logo-icon">N</div>
+    <div class="logo-name">SK AI<br><span>AI Assistant</span></div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="newChat()">▱</button>
+    <button class="icon-btn" onclick="toggleMenu()">⋮</button>
+  </div>
+</header>
+
+<div id="menu" class="menu hidden">
+  <button onclick="newChat();toggleMenu()">✎ New Chat</button>
+  <button onclick="openPage('history');toggleMenu()">◷ History</button>
+  <button onclick="openPage('settings');toggleMenu()">⚙ Settings</button>
+  <button onclick="logout()">↪ Logout</button>
+</div>
+
+<!-- CHAT PAGE -->
+<div id="chatPage">
+  <div id="chatWelcome" class="chat-welcome">
+    <h1>Welcome to SK AI</h1>
+    <p>How can I help you today?</p>
+    <div class="suggestions">
+      <button class="suggestion" onclick="useSuggestion('Ka taimaka min da coding')">💻 Coding</button>
+      <button class="suggestion" onclick="useSuggestion('Ka koya min wani sabon abu')">📚 Learn</button>
+      <button class="suggestion" onclick="useSuggestion('Ka rubuta min labari')">✍️ Writing</button>
+      <button class="suggestion" onclick="useSuggestion('Ka bani ra'ayi akan sabon project')">💡 Ideas</button>
+    </div>
+  </div>
+
+  <div id="messages" class="messages"></div>
+
+  <div class="composer">
+    <div class="composer-inner">
+      <button class="icon-btn" onclick="showToast('Za a haɗa upload daga baya')">＋</button>
+      <textarea id="prompt" placeholder="Message SK AI..." onkeydown="handleEnter(event)"></textarea>
+      <button class="icon-btn" onclick="showToast('Voice feature yana buƙatar haɗin API')">🎙</button>
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+    <div class="composer-note">SK AI can make mistakes. Check important information.</div>
+  </div>
+</div>
+
+<!-- SETTINGS PAGE -->
+<div id="settingsPage" class="container hidden">
+  <button class="back-btn" onclick="openPage('chat')">← Back to Chat</button>
+  <h1 class="page-title">Settings</h1>
+  <p class="subtitle">Manage your experience with SK AI</p>
+
+  <div class="settings-card">
+    <div class="account">
+      <div class="avatar">N</div>
+      <div class="account-info">
+        <strong id="settingsName">SK AI</strong>
+        <p>Personal Account</p>
+      </div>
+      <button class="edit-btn" onclick="openPage('profile')">Edit</button>
+    </div>
+
+    <div class="setting-row" onclick="openPage('profile')">
+      <div class="setting-icon">👤</div>
+      <div class="setting-info">
+        <strong>Profile</strong>
+        <p>Name, photo & account details</p>
+      </div>
+      <span class="arrow">›</span>
+    </div>
+
+    <div class="setting-row" onclick="openPage('language')">
+      <div class="setting-icon">🌐</div>
+      <div class="setting-info">
+        <strong>Language</strong>
+        <p id="languageText">Hausa (Nigeria)</p>
+      </div>
+      <span class="arrow">›</span>
+    </div>
+
+    <div class="setting-row" onclick="toggleDark()">
+      <div class="setting-icon">🌙</div>
+      <div class="setting-info">
+        <strong>Dark Mode</strong>
+        <p id="darkText">Always on</p>
+      </div>
+      <div id="darkToggle" class="toggle active"></div>
+    </div>
+
+    <div class="setting-row" onclick="toggleNotifications()">
+      <div class="setting-icon">🔔</div>
+      <div class="setting-info">
+        <strong>Notifications</strong>
+        <p>Messages & updates</p>
+      </div>
+      <div id="notificationToggle" class="toggle active"></div>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <div class="setting-row" onclick="clearHistory()">
+      <div class="setting-icon" style="background:linear-gradient(135deg,#b32157,#ed3b70)">▤</div>
+      <div class="setting-info">
+        <strong class="danger">Clear Chat History</strong>
+        <p>Delete all conversations</p>
+      </div>
+      <span class="arrow">›</span>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <div class="setting-row" onclick="openPage('about')">
+      <div class="setting-icon">ⓘ</div>
+      <div class="setting-info">
+        <strong>About</strong>
+        <p>Version 1.0.0</p>
+      </div>
+      <span class="arrow">›</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profilePage" class="container hidden">
+  <button class="back-btn" onclick="openPage('settings')">← Settings</button>
+  <h1 class="page-title">Profile</h1>
+  <div class="panel">
+    <div class="avatar">👤</div>
+    <label>Full Name</label>
+    <input id="profileName" placeholder="Your name">
+    <label>Email Address</label>
+    <input id="profileEmail" placeholder="Your email">
+    <button class="primary-btn" onclick="saveProfile()">Save Changes</button>
+  </div>
+</div>
+
+<!-- LANGUAGE -->
+<div id="languagePage" class="container hidden">
+  <button class="back-btn" onclick="openPage('settings')">← Settings</button>
+  <h1 class="page-title">Language</h1>
+  <div class="panel">
+    <label>Select Language</label>
+    <select id="languageSelect">
+      <option value="Hausa (Nigeria)">Hausa (Nigeria)</option>
+      <option value="English">English</option>
+      <option value="Arabic">Arabic</option>
+      <option value="French">French</option>
+    </select>
+    <button class="primary-btn" onclick="saveLanguage()">Save Language</button>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div id="historyPage" class="container hidden">
+  <button class="back-btn" onclick="openPage('chat')">← Back to Chat</button>
+  <h1 class="page-title">Chat History</h1>
+  <div class="panel" id="historyList"></div>
+</div>
+
+<!-- ABOUT -->
+<div id="aboutPage" class="container hidden">
+  <button class="back-btn" onclick="openPage('settings')">← Settings</button>
+  <div class="panel" style="text-align:center">
+    <div class="big-logo" style="width:110px;height:110px;font-size:70px">N</div>
+    <h1>SK AI</h1>
+    <p>Your Smart AI Assistant</p>
+    <p style="color:var(--muted)">Version 1.0.0</p>
+    <p>Chat • Learn • Create • Automate</p>
+    <hr style="border-color:var(--border)">
+    <p>© 2026 SK AI. All Rights Reserved.</p>
+  </div>
+</div>
+
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let user = JSON.parse(localStorage.getItem("skai_user") || "null");
+let messages = JSON.parse(localStorage.getItem("skai_messages") || "[]");
+
+function saveMessages(){
+  localStorage.setItem("skai_messages",JSON.stringify(messages));
+}
+
+function showOnly(id){
+  ["welcome","loginPage","app"].forEach(x=>$(x).classList.add("hidden"));
+  $(id).classList.remove("hidden");
+}
+
+function goWelcome(){
+  showOnly("welcome");
+}
+
+function showLogin(create){
+  showOnly("loginPage");
+  $("loginTitle").textContent=create?"Create Account":"Login";
+  $("accountName").classList.toggle("hidden",!create);
+}
+
+function loginUser(){
+  const email=$("accountEmail").value.trim();
+  const password=$("accountPassword").value.trim();
+  const name=$("accountName").value.trim();
+
+  if(!email || !password){
+    showToast("Cika email da password");
+    return;
+  }
+
+  user={
+    name:name || email.split("@")[0],
+    email:email
+  };
+
+  localStorage.setItem("skai_user",JSON.stringify(user));
+  startApp();
+}
+
+function startApp(){
+  if(!user){
+    goWelcome();
+    return;
+  }
+
+  showOnly("app");
+  updateSettings();
+  openPage("chat");
+  renderMessages();
+}
+
+function logout(){
+  if(confirm("Kana son fita daga account?")){
+    user=null;
+    localStorage.removeItem("skai_user");
+    goWelcome();
+  }
+}
+
+function openPage(page){
+  const pages=["chat","settings","profile","language","history","about"];
+
+  pages.forEach(p=>{
+    const el=$(p+"Page");
+    if(el)el.classList.add("hidden");
+  });
+
+  if(page==="chat"){
+    $("chatPage").classList.remove("hidden");
+  }else{
+    $(page+"Page").classList.remove("hidden");
+  }
+
+  if(page==="profile"){
+    $("profileName").value=user?.name || "";
+    $("profileEmail").value=user?.email || "";
+  }
+
+  if(page==="history")renderHistory();
+  $("menu").classList.add("hidden");
+}
+
+function updateSettings(){
+  $("settingsName").textContent=user?.name || "SK AI";
+
+  const dark=localStorage.getItem("skai_dark")!=="false";
+  document.body.classList.toggle("light",!dark);
+  $("darkToggle").classList.toggle("active",dark);
+  $("darkText").textContent=dark?"Always on":"Off";
+
+  const notify=localStorage.getItem("skai_notify")!=="false";
+  $("notificationToggle").classList.toggle("active",notify);
+
+  const lang=localStorage.getItem("skai_language") || "Hausa (Nigeria)";
+  $("languageText").textContent=lang;
+  $("languageSelect").value=lang;
+}
+
+function toggleDark(){
+  const current=localStorage.getItem("skai_dark")!=="false";
+  localStorage.setItem("skai_dark",String(!current));
+  updateSettings();
+}
+
+function toggleNotifications(){
+  const current=localStorage.getItem("skai_notify")!=="false";
+  localStorage.setItem("skai_notify",String(!current));
+  updateSettings();
+}
+
+function saveProfile(){
+  user.name=$("profileName").value.trim() || user.name;
+  user.email=$("profileEmail").value.trim() || user.email;
+  localStorage.setItem("skai_user",JSON.stringify(user));
+  updateSettings();
+  showToast("An ajiye bayanan profile");
+  openPage("settings");
+}
+
+function saveLanguage(){
+  localStorage.setItem("skai_language",$("languageSelect").value);
+  updateSettings();
+  showToast("An canza language");
+  openPage("settings");
+}
+
+function clearHistory(){
+  if(confirm("Kana son goge dukkan chat history?")){
+    messages=[];
+    saveMessages();
+    renderMessages();
+    showToast("An goge chat history");
+  }
+}
+
+function toggleMenu(){
+  $("menu").classList.toggle("hidden");
+}
+
+function newChat(){
+  messages=[];
+  saveMessages();
+  renderMessages();
+  openPage("chat");
+  $("prompt").focus();
+}
+
+function renderMessages(){
+  const area=$("messages");
+  area.innerHTML="";
+
+  $("chatWelcome").classList.toggle("hidden",messages.length>0);
+
+  messages.forEach(m=>{
+    const div=document.createElement("div");
+    div.className="message "+(m.role==="user"?"user-message":"ai-message");
+
+    const small=document.createElement("small");
+    small.textContent=m.role==="user"?"You":"SK AI";
+
+    const content=document.createElement("div");
+    content.textContent=m.text;
+
+    div.append(small,content);
+    area.appendChild(div);
+  });
+
+  area.scrollTop=area.scrollHeight;
+}
+
+function useSuggestion(text){
+  $("prompt").value=text;
+  sendMessage();
+}
+
+function handleEnter(e){
+  if(e.key==="Enter" && !e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function sendMessage(){
+  const input=$("prompt");
+  const text=input.value.trim();
+
+  if(!text)return;
+
+  messages.push({role:"user",text:text});
+  input.value="";
+  saveMessages();
+  renderMessages();
+
+  // AI BACKEND API WILL BE CONNECTED HERE.
+  setTimeout(()=>{
+    messages.push({
+      role:"assistant",
+      text:"Na karɓi sakonka. Amma har yanzu ba a haɗa SK AI da ainihin AI API ba. Da zarar an haɗa backend/API, zan iya amsa tambayoyinka da cikakken ƙarfi."
+    });
+
+    saveMessages();
+    renderMessages();
+  },500);
+}
+
+function renderHistory(){
+  const list=$("historyList");
+  list.innerHTML="";
+
+  if(messages.length===0){
+    list.textContent="Babu chat history a yanzu.";
+    return;
+  }
+
+  messages.filter(m=>m.role==="user").forEach(m=>{
+    const div=document.createElement("div");
+    div.className="history-item";
+    div.textContent=m.text;
+    list.appendChild(div);
+  });
+}
+
+function showToast(text){
+  const toast=$("toast");
+  toast.textContent=text;
+  toast.classList.remove("hidden");
+  setTimeout(()=>toast.classList.add("hidden"),2500);
+}
+
+if(user){
+  startApp();
+}else{
+  goWelcome();
+}
+</script>
+
+</body>
+</html>
